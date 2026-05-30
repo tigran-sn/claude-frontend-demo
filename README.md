@@ -5,11 +5,13 @@ A small, production-shape **Next.js + Claude** scaffold demonstrating the patter
 - **Streaming** responses from the Anthropic API to a React UI, token by token
 - **Tool use** in a manual agentic loop (calculator + mock weather)
 - **Prompt caching** on the system prompt, with a live cache-hit indicator in the UI
-- **Adaptive thinking** with the `effort` parameter
+- **Adaptive thinking** with the `effort` parameter *(documented; disabled in the live demo — see below)*
 - **Typed error handling** using the SDK's exception classes
 - **Cancellation** — aborting the upstream API call when the user navigates away or clicks Stop
 
 Built as a reference implementation for the patterns covered in the [Claude Certified Architect](https://verify.skilljar.com/c/d5n5xxcyvc2g) curriculum.
+
+> **Live demo runs on `claude-haiku-4-5`** for cost protection against curious public visitors. Haiku doesn't support adaptive thinking or `effort` — the patterns are commented in `app/api/chat/route.ts` and `ARCHITECTURE.md` §4 so a fork on Opus 4.7 can enable them with a one-line change.
 
 ## Quick start
 

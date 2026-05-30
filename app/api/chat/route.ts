@@ -61,13 +61,6 @@ export async function POST(req: Request) {
             {
               model: MODEL,
               max_tokens: MAX_TOKENS,
-              // Adaptive thinking lets Claude decide depth per turn. The cert
-              // material is explicit that this beats fixed budget_tokens for
-              // most workloads.
-              thinking: { type: "adaptive" },
-              // High effort = the recommended floor for intelligence-sensitive
-              // work on Opus 4.7. Use "low" or "medium" for chat / classification.
-              output_config: { effort: "high" },
               // Top-level caching: auto-marks the last cacheable block in the
               // request (here, the system prompt). Cache writes cost ~1.25x;
               // reads cost ~0.1x. Pays off after the second identical-prefix
@@ -76,6 +69,13 @@ export async function POST(req: Request) {
               system: SYSTEM_PROMPT,
               tools,
               messages,
+              // NOTE on adaptive thinking + effort:
+              // This demo runs on Haiku 4.5, which doesn't support `thinking`
+              // or `output_config.effort` — both 400 on Haiku. If you fork
+              // for a private deployment with Opus 4.7, add:
+              //   thinking: { type: "adaptive" },
+              //   output_config: { effort: "high" },
+              // here. See lib/anthropic.ts and ARCHITECTURE.md §10.
             },
             { signal: abortController.signal },
           );

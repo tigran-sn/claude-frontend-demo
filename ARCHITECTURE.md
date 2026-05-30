@@ -55,6 +55,8 @@ When would you want per-block `cache_control`? Multi-turn conversations where yo
 
 `effort: "high"` is the Claude Certified Architect-recommended floor for intelligence-sensitive work on Opus 4.7. Drop to `"medium"` for cost-sensitive workloads; raise to `"xhigh"` or `"max"` for agentic coding.
 
+> **Currently disabled in this deployment.** The public demo runs on `claude-haiku-4-5` for cost protection — Haiku doesn't support `thinking` or `output_config.effort` (both 400). The patterns are commented in `app/api/chat/route.ts` so a fork that switches to Opus 4.7 can re-enable them with one edit. See §10.
+
 ---
 
 ## 5. Why a hard loop cap
